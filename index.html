@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Search</title>
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/128/3171/3171927.png">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      /* background: linear-gradient(to right, #2b2d42, #1a1c2c); */
+      background: url("https://cdn.pixabay.com/photo/2019/04/24/21/55/cinema-4153289_1280.jpg") ;
+  
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      margin-top: 30px;
+      font-size: 2.5rem;
+      color: #f9d71c;
+    }
+
+    input {
+      padding: 12px;
+      width: 300px;
+      border: none;
+      border-radius: 8px;
+      margin: 20px 10px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 20px;
+      background: #f9d71c;
+      color: #000;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffcc00;
+      transform: scale(1.05);
+    }
+
+    .container {
+      margin: 30px auto;
+      max-width: 600px;
+    }
+
+    .card {
+      background: #2c2f48;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h2 {
+      margin-bottom: 10px;
+      font-size: 1.8rem;
+      color: #f9d71c;
+    }
+
+    .card p {
+      margin: 6px 0;
+      font-size: 1rem;
+      color: #ddd;
+    }
+
+    .card img {
+      margin-top: 15px;
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+  <h1>Movie Searching</h1>
+
+  <input type="text" id="mname" placeholder="Enter movie name">
+  <button onclick="searchMovie()">Search</button>
+
+  <div class="container" id="result"></div>
+
+  <script>
+    const apikey = '50a89dd';
+
+    async function searchMovie() {
+      let movieName = document.getElementById("mname").value.trim();
+      if (!movieName) {
+        alert("Please enter a movie name!");
+        return;
+      }
+
+      try {
+        const response = await fetch(`https://www.omdbapi.com/?t=${movieName}&apikey=${apikey}`);
+        const data = await response.json();
+
+        if (data.Response === "False") {
+          document.getElementById("result").innerHTML = `<p>❌ Movie not found!</p>`;
+        } else {
+          displayData(data);
+        }
+      } catch (error) {
+        console.log("Error:", error);
+        document.getElementById("result").innerHTML = `<p>⚠️ Something went wrong. Try again.</p>`;
+      }
+    }
+
+    function displayData(movie) {
+      document.getElementById("result").innerHTML = `
+        <div class="card">
+          <h2>${movie.Title} (${movie.Year})</h2>
+          <p><b>Genre:</b> ${movie.Genre}</p>
+          <p><b>Director:</b> ${movie.Director}</p>
+          <p><b>Actors:</b> ${movie.Actors}</p>
+          <p><b>IMDB Rating:</b> ⭐ ${movie.imdbRating}</p>
+          <img src="${movie.Poster}" alt="Poster">
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
